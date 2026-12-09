@@ -1,0 +1,12 @@
+# Android / Gradle 构建产物（不忽略 01-APK 交付包中的 APK）
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

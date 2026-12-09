@@ -1,0 +1,105 @@
+安全笔记 SecureNotes — 完整交付包
+==================================================
+打包时间: 2026-12-09 22:01:13 CST
+包内结构:
+  01-APK/      已编译安装包（Debug 已签名 / Release 未签名）
+  02-Source/   完整 Android 工程源码（含 Gradle Wrapper、Room schema、单元测试）
+  03-Docs/     架构、评审、构建、迭代与 P0 实施文档
+
+--------------------------------------------------
+【安装包】
+  app-debug.apk                           31M  SHA256=a1a3114535f8da67e8727b08869743d602735129b871870f045c33cddb791de2
+  app-release-unsigned.apk                15M  SHA256=42c59dcdbce1c10cde45087c4c2d7244c115a72077176f052a2ae10bc6b342ee
+
+【源码统计】
+  Kotlin 主源码: 39 个文件, 2670 行
+  Kotlin 测试:   5 个文件, 349 行
+  Room schema:   1 个版本
+  Gradle 脚本:   3 个
+
+【构建与验证状态】
+  assembleDebug        ✅ BUILD SUCCESSFUL
+  assembleRelease      ✅ BUILD SUCCESSFUL（R8 混淆 + 资源压缩）
+  lintDebug            ✅ 无 Error
+  testDebugUnitTest    ✅ 16/16 通过
+  编译环境: JDK 20 / Gradle 8.7 / AGP 8.5.2 / Kotlin 2.0.20 / compileSdk 35 / minSdk 26
+
+【重要说明】
+  1. Release APK 未签名，上架或分发前需配置 signingConfig 并重新签名。
+  2. 项目从未发布，PBKDF2 迭代(600k)与密码策略(6-12 位字母数字)变更无历史数据兼容问题。
+  3. 沙箱无真机，运行时回归（杀进程解锁、锁屏截屏、生物识别、备份恢复）需按
+     CODE_REVIEW.md 第六节清单在 API 26 / 34 真机执行。
+  4. local.properties 未包含（内含本机 SDK 路径），首次导入请在 Android Studio 中
+     打开工程由其自动生成，或手动写入 sdk.dir=<你的 SDK 路径>。
+
+--------------------------------------------------
+【文件清单】
+  01-APK/app-debug.apk
+  01-APK/app-release-unsigned.apk
+  02-Source/SecureNotes/app/build.gradle.kts
+  02-Source/SecureNotes/app/proguard-rules.pro
+  02-Source/SecureNotes/app/schemas/com.example.securenotes.data.local.NotesDatabase/1.json
+  02-Source/SecureNotes/app/src/androidTest/java/com/example/securenotes/data/local/DatabaseMigrationTest.kt
+  02-Source/SecureNotes/app/src/main/AndroidManifest.xml
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/backup/AndroidBackupDataSource.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/crypto/BackupManager.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/crypto/CryptoManager.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/local/NoteDao.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/local/NoteEntity.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/local/NotesDatabase.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/preferences/SecurityPreferences.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/repository/NoteRepositoryImpl.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/util/AppLogger.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/data/util/SystemAuthClock.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/di/AppModule.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/di/DatabaseModule.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/model/AuthConstants.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/model/Note.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/repository/AuthClock.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/repository/BackupDataSource.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/repository/CredentialStore.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/repository/NoteCipher.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/repository/NoteRepository.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/repository/PasswordHasher.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/session/SessionManager.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/usecase/auth/AuthUseCases.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/usecase/note/NoteUseCases.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/domain/util/SecureWipe.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/MainActivity.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/SecureNotesApp.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/lock/BiometricAuth.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/lock/LockScreen.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/lock/LockViewModel.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/navigation/AppNavigation.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/noteedit/NoteEditScreen.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/noteedit/NoteEditViewModel.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/notelist/NoteListScreen.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/notelist/NoteListViewModel.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/settings/SettingsScreen.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/settings/SettingsViewModel.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/theme/Color.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/theme/Theme.kt
+  02-Source/SecureNotes/app/src/main/java/com/example/securenotes/ui/theme/Type.kt
+  02-Source/SecureNotes/app/src/main/res/drawable/ic_launcher.xml
+  02-Source/SecureNotes/app/src/main/res/values/themes.xml
+  02-Source/SecureNotes/app/src/test/java/com/example/securenotes/data/repository/NoteRepositoryImplTest.kt
+  02-Source/SecureNotes/app/src/test/java/com/example/securenotes/domain/usecase/auth/AuthUseCasesTest.kt
+  02-Source/SecureNotes/app/src/test/java/com/example/securenotes/domain/usecase/auth/Fakes.kt
+  02-Source/SecureNotes/app/src/test/java/com/example/securenotes/domain/util/SessionManagerTest.kt
+  02-Source/SecureNotes/build.gradle.kts
+  02-Source/SecureNotes/BUILD_REPORT.md
+  02-Source/SecureNotes/CODE_REVIEW.md
+  02-Source/SecureNotes/gradle.properties
+  02-Source/SecureNotes/gradlew
+  02-Source/SecureNotes/gradlew.bat
+  02-Source/SecureNotes/gradle/wrapper/gradle-wrapper.jar
+  02-Source/SecureNotes/gradle/wrapper/gradle-wrapper.properties
+  02-Source/SecureNotes/ITERATION_PLAN.md
+  02-Source/SecureNotes/P0_IMPLEMENTATION.md
+  02-Source/SecureNotes/README.md
+  02-Source/SecureNotes/settings.gradle.kts
+  03-Docs/BUILD_REPORT.md
+  03-Docs/CODE_REVIEW.md
+  03-Docs/ITERATION_PLAN.md
+  03-Docs/P0_IMPLEMENTATION.md
+  03-Docs/README.md
